@@ -70,9 +70,12 @@ test.describe("ToDo app tests", ()=>{
         await toDoPage.todoItem.checkCount(1);
         await toDoPage.todoItem.checkToDoItemText('activated');
 
-        await toDoPage.allFilter.click(); //returning to All filter and check
-        await toDoPage.checkCounterText('1');
+        //returning to All filter and check of activated/not activated items
 
+        await toDoPage.allFilter.click();
+        await toDoPage.checkCounterText('1');
+        await toDoPage.todoItem.checkCount(2);
+        await toDoPage.todoItem.checkToDoItemText(['activated', 'not activated']);
     });
 
     test('TL-19-5 Create and activate item', async ({  }) => {

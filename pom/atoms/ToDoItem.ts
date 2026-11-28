@@ -11,8 +11,8 @@ export class ToDoItem extends BaseAtom{
         await expect (this.atomLoc).toHaveCount(count)
     }
 
-    async checkToDoItemText(text: string): Promise<void> {
-        expect(await this.atomLoc.innerText()).toContain(text);
+    async checkToDoItemText(texts: string| string[]): Promise<void> {
+        await expect(this.atomLoc).toHaveText(texts);
     }
 
     async hoverOnItem(): Promise<void> {
